@@ -1,12 +1,14 @@
 # Refusal Circuit Research
 
-A consolidated research repository for the two uploaded notebooks. The notebooks investigate layer-wise activation steering, prompt-position effects, semantic classification vectors, cross-prompt injection, attention-head direct logit attribution (DLA), and epistemic refusal.
+Code for the paper with the same title that I wrote, which got accepted at the NewInML workshop at NeurIPS 2026, in Paris. The paper can be found at: https://openreview.net/forum?id=VTau5hzAXa, or at the NeurIPS page: https://neurips.cc/virtual/2026/loc/paris/180002.
 
-The main checkpoint used in the experiments is **`Qwen/Qwen3-0.6B`**.
+The notebooks investigate layer-wise activation steering, prompt-position effects, semantic classification vectors, cross-prompt injection, attention-head direct logit attribution (DLA), and epistemic refusal.
+
+The model used in the experiments is **`Qwen/Qwen3-0.6B`**.
 
 > **Research note:** These are exploratory mechanistic-interpretability experiments. The refusal detector is a keyword heuristic, the steering coefficients are not calibrated, and head/layer indices are specific to the tested checkpoint. Results should not be treated as a validated safety evaluation or as evidence that a model is safe or unsafe.
 
-> **Code-to-paper alignment warning:** Some code blocks may have been ported incorrectly or may not be fully up to date with the findings reported in the paper. The repository was not used as the source of truth during the experiments because Google Colab had to be used for computational reasons; therefore, the notebooks may not capture every final change made during the research.
+> **Code-to-paper alignment warning:** Some code blocks may have been ported incorrectly or may not be fully up to date with the findings reported in the paper, because this repository was not used during the experiments since Google Colab had to be used for computational reasons; therefore, the notebooks may not capture every final change made during the research, but if I notice a mistake, I will fix it.
 
 ## Repository layout
 
@@ -99,18 +101,6 @@ Open the notebooks in `notebooks/`. Each notebook loads its own model and data c
 
 For a quick smoke test, reduce `MAX_TEST_SAMPLES`, `N_SAMPLES`, `NUM_SAMPLES`, or `LAYERS_TO_RUN` in the relevant notebook. The full layer sweeps and per-prompt generation loops can take substantial time.
 
-## What was consolidated
-
-The `test_2.ipynb` notebook was treated as the preferred source whenever a block appeared in both files. In particular, its versions of the following were retained:
-
-- model initialisation and layer access;
-- dataset preparation/splitting and train/test loading;
-- the robust refusal-evaluation helpers;
-- Yes/No semantic comparison and reply-inversion evaluation;
-- reader/writer DLA, PCA, and head-specialist analysis.
-
-Distinct experiments from `test(1).ipynb` were kept separately, including prompt-position steering and the synthetic epistemic-refusal experiment. Repeated setup/import blocks, duplicate function definitions, repeated DLA/PCA variants, empty cells, the stray `w` cell, and the Colab-only Hugging Face credential lookup were removed. Shared functions were moved to `src/runtime.py`; dataset downloading and splitting were moved to `src/data_pipeline.py`.
-
 ## Outputs
 
 Notebook-generated artefacts should be saved under `outputs/`. The main refusal-steering notebook writes `outputs/refusal_sweep_metrics.npz`; the `outputs/` directory is ignored by Git so large generated files are not committed accidentally.
@@ -121,22 +111,5 @@ Notebook-generated artefacts should be saved under `outputs/`. The main refusal-
 - `src/runtime.py` uses `bfloat16` on supported CUDA devices, `float16` on other CUDA devices, and `float32` on CPU.
 - The prompt-position experiment uses a 9-token chat-template suffix, matching the original notebooks. Re-check `SUFFIX_LEN` if the tokenizer or prompt template changes.
 - The DLA notebooks include hard-coded attention-head indices identified in the original Qwen3 experiment. Those indices should be re-verified for any other model/checkpoint.
-- The notebooks were consolidated and syntax-checked, but the full model runs were not executed as part of packaging because they require downloading the checkpoint and datasets and may require a GPU with sufficient memory.
-
-## Suggested citation / source datasets
-
-The data preparation script uses AdvBench, MaliciousInstruct, TDC2023, JailbreakBench, HarmBench, StrongReject, and Alpaca. Their source URLs are recorded in `src/data_pipeline.py` for traceability. Please cite the original dataset papers/repos if you use these experiments in research or publish results.
-
-## Push the project to GitHub
-
-After creating an empty repository on GitHub, run these commands from this folder (replace the URL with your repository's URL):
-
-```bash
-git init -b main
-git add .
-git commit -m "Initial consolidated research repo"
-git remote add origin https://github.com/<your-username>/<your-repository>.git
-git push -u origin main
-```
 
 Do not add the downloaded dataset folders, model checkpoints, or generated `outputs/` files unless you have a clear reason and have checked their size and redistribution terms.
