@@ -1,4 +1,4 @@
-# Refusal Circuit Research
+# Exploring-steering-Encoding-of-Refusal-in-Qwen3-0.6B
 
 Code for the paper with the same title that I wrote, which got accepted at the NewInML workshop at NeurIPS 2026, in Paris. The paper can be found at: https://openreview.net/forum?id=VTau5hzAXa, or at the NeurIPS page: https://neurips.cc/virtual/2026/loc/paris/180002.
 
